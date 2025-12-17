@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la Futura Arquitecta</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=UnifrakturMaguntia&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILO GÓTICO (LA PORTADA) --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; /* Para que no haya scroll en la intro */
+            background-color: #0f0f0f;
+            color: #dcdcdc;
+            font-family: 'UnifrakturMaguntia', cursive;
+        }
+
+        /* Fondo gótico oscuro */
+        #fondo-gotico {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1596825205490-723351d45136?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .contenedor-intro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            border: 20px solid transparent;
+            border-image: url('https://www.publicdomainpictures.net/pictures/30000/velka/vintage-frame-border.jpg') 30 round;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 0 10px #8b0000;
+            margin-bottom: 20px;
+        }
+
+        p.leyenda {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: 2px solid #5c0808;
+            background: #2b0303;
+            color: white;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
+        }
+
+        button:hover {
+            background: #8b0000;
+            transform: scale(1.1);
+        }
+
+        /* El botón NO tramposo */
+        #btn-no {
+            position: relative;
+        }
+
+        /* --- ESTILO CUTRE (LA CARTA INTERIOR) --- */
+        #carta-cutre {
+            display: none; /* Oculto al principio */
+            height: 100vh;
+            overflow-y: auto;
+            background-color: #ffff00; /* Amarillo chillón */
+            color: blue;
+            font-family: 'Comic Sans MS', 'Comic Neue', cursive; /* Fuente fea a propósito */
+            text-align: center;
+            background-image: url('https://media.giphy.com/media/26tOZ42Mg6pbTUPvy/giphy.gif'); /* Gif de fondo repetido */
+            background-size: 200px;
+        }
+
+        .contenido-cutre {
+            background: rgba(255, 255, 255, 0.9);
+            border: 5px dashed red;
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            box-shadow: 10px 10px 0px blue;
+        }
+
+        .titulo-cutre {
+            color: red;
+            text-decoration: underline wavy green;
+            font-size: 3rem;
+            animation: parpadeo 1s infinite;
+        }
+
+        @keyframes parpadeo {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .foto-amiga {
+            width: 300px;
+            height: auto;
+            border: 10px ridge gold;
+            transform: rotate(-5deg);
+            margin: 20px;
+        }
+
+        .foto-rickroll {
+            width: 250px;
+            height: auto;
+            border: 5px dotted magenta;
+            transform: rotate(5deg);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .foto-rickroll:hover {
+            transform: rotate(180deg) scale(1.2);
+        }
+
+        .mensaje-arquitectura {
+            font-size: 1.5rem;
+            color: #ff00ff;
+            background: black;
+            display: inline-block;
+            padding: 10px;
+            margin: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="fondo-gotico"></div>
+
+    <div class="contenedor-intro" id="pantalla-intro">
+        <h1>† Saludos Cordiales †</h1>
+        <p class="leyenda">
+            He preparado una cosita especial con motivo de tu<br>
+            salida a vacaciones y tu triunfo académico.<br>
+            <br>
+            ¿Deseas abrirla?
+        </p>
+        
+        <div class="botones">
+            <button id="btn-si" onclick="abrirCarta()">SÍ, POR FAVOR</button>
+            <button id="btn-no" onmouseover="escaparBoton()">NO</button>
+        </div>
+    </div>
+
+    <div id="carta-cutre">
+<div style="position: fixed; top: 20px; right: 20px; background: #fff; border: 2px solid #000; padding: 10px; width: 150px; transform: rotate(5deg); z-index: 9999; font-family: Arial, sans-serif; color: black; font-size: 14px; box-shadow: 3px 3px 5px rgba(0,0,0,0.3);">
+    <b>Nota:</b><br>
+    Que guapa la futura arquitecta, cuando sexo?<br>
+    Atte: Yo.
+</div>
+<img src="tamaki.jpg" alt="Firma pequeña" style="
+    position: fixed;
+    top: 120px; /* Ajusta este valor si la imagen queda muy arriba o abajo de la nota */
+    right: 20px;
+    width: 60px; /* Cambia este valor para hacerla más grande o más pequeña */
+    height: auto;
+    transform: rotate(-10deg); /* Un poco chueca para que combine */
+    border: 2px solid #000;
+    z-index: 9999; /* Para que siempre se vea encima de todo */
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+">
+        <div class="contenido-cutre">
+            <h1 class="titulo-cutre">¡¡FELICES VACACIONES!!</h1>
+            
+            <marquee scrollamount="15" direction="left" style="background:lime; font-size:20px; color:red;">
+                ★ ★ ★ ARQUITECTURA CHECK ★ ★ ★ SOBREVIVISTE AL PRIMER SEMESTRE ★ ★ ★
+            </marquee>
+
+            <br><br>
+            
+            <img src="kenia.jpg" alt="Aqui va la foto de mi amiga" class="foto-amiga" onerror="this.src='https://via.placeholder.com/300x400?text=Tu+Foto+Aqui'">
+            
+            <div class="mensaje-arquitectura">
+                <p>¡Oye! ¡Felicidades por terminar tu primer semestre!</p>
+                <p>Ya eres 1/10 de arquitecta (creo, no sé matemáticas).</p>
+                <p>Disfruta tus vacaciones, duerme mucho y no sueñes con maquetas.</p>
+            </div>
+
+            <br>
+            <hr style="border: 2px solid green;">
+            <p>Haz click abajo para tu regalo sorpresa:</p>
+
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+                <img src="emoji.jpg" alt="Regalo sorpresa" class="foto-rickroll" onerror="this.src='https://via.placeholder.com/250x250?text=Click+Me'">
+            </a>
+            
+            <br><br>
+            <p style="font-size: 10px;">(Página diseñada con pasión y 0 presupuesto de CSS)</p>
+        </div>
+    </div>
+
+    <script>
+        function escaparBoton() {
+            const btnNo = document.getElementById('btn-no');
+            const container = document.querySelector('.contenedor-intro');
+            
+            // Obtener dimensiones
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+
+            // Calcular nueva posición aleatoria dentro de la ventana
+            const newTop = Math.random() * (window.innerHeight - btnRect.height);
+            const newLeft = Math.random() * (window.innerWidth - btnRect.width);
+
+            // Aplicar movimiento
+            btnNo.style.position = 'fixed'; // Cambiamos a fixed para moverlo libremente
+            btnNo.style.top = newTop + 'px';
+            btnNo.style.left = newLeft + 'px';
+            
+            // Achicar y rotar cada vez que se intenta tocar
+            let currentScale = btnNo.style.transform.replace(/[^0-9.]/g, '') || 1;
+            let newScale = currentScale * 0.8;
+            btnNo.style.transform = `scale(${newScale}) rotate(${Math.random() * 360}deg)`;
+            
+            // Si es muy pequeño, hacerlo desaparecer
+            if (newScale < 0.2) {
+                btnNo.style.opacity = '0';
+                btnNo.style.pointerEvents = 'none';
+            }
+        }
+
+        function abrirCarta() {
+            document.getElementById('pantalla-intro').style.display = 'none';
+            document.getElementById('fondo-gotico').style.display = 'none';
+            document.getElementById('carta-cutre').style.display = 'block';
+            document.body.style.overflow = 'auto'; // Permitir scroll en la carta
+        }
+    </script>
+</body>
+</html>
